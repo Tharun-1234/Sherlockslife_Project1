@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sherlock's Life - Smart Game, Safe Kids</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Inter, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #fff;
+            color: #111;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 99;
+            background: rgba(255, 255, 255, .92);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .08);
+        }
+
+        nav {
+            max-width: 1180px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 22px;
+        }
+
+        .logo img {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+            display: block;
+            mix-blend-mode: multiply;
+            margin-right: 80px;
+
+        }
+
+        .links {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        .links a {
+            text-decoration: none;
+            color: #222;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: .8px;
+            transition: .25s;
+        }
+
+        .links a:hover {
+            color: #16a05d;
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 999px;
+            padding: 14px 28px;
+            background: #ff8a00;
+            color: #111;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 12px 25px rgba(255, 138, 0, .3);
+            transition: .25s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            background: #ffa126;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            max-width: 1180px;
+            margin: auto;
+            padding: 150px 22px 60px;
+            gap: 40px;
+        }
+
+        .hero-title {
+            font-size: 58px;
+            line-height: 1.25;
+            font-weight: 900;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+        }
+
+        .smart,
+        .safe {
+            color: #3fc08a;
+        }
+
+        .game {
+            color: #2f3033;
+        }
+
+        .kids {
+            color: #222833;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #555;
+            line-height: 1.7;
+            margin: 24px 0;
+            max-width: 520px;
+        }
+
+        .hero-card {
+            position: relative;
+            background: transparent;
+            border-radius: 42px;
+            padding: 20px;
+            animation: float 4s ease-in-out infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .kid-logo {
+            width: 100%;
+            max-width: 430px;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 20px 18px rgba(0, 0, 0, .15));
+        }
+
+        .shake {
+            position: absolute;
+            right: 35px;
+            top: 42%;
+            font-size: 42px;
+            animation: pulse 1.2s infinite;
+            color: #16a05d;
+            transform: rotate(90deg);
+        }
+
+        section {
+            padding: 90px 22px;
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin: auto;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 44px;
+            margin-bottom: 18px;
+        }
+
+        .sub {
+            text-align: center;
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 55px;
+        }
+
+        .features {
+            background: linear-gradient(180deg, #fff, #f7fff9);
+        }
+
+        .tree {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            background: #fff;
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, .08);
+            border: 1px solid rgba(22, 160, 93, .12);
+            transition: .3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, .13);
+        }
+
+        .feature span {
+            width: 58px;
+            height: 58px;
+            min-width: 58px;
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            font-size: 30px;
+            background: #fff4e6;
+            box-shadow: inset 0 0 0 1px rgba(255, 138, 0, .25);
+        }
+
+        .feature b {
+            display: block;
+            font-size: 23px;
+            margin-bottom: 8px;
+            color: #111;
+        }
+
+        .feature p {
+            color: #666;
+            font-size: 15.5px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 28px;
+            padding: 32px;
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, .09);
+            transition: .3s;
+            opacity: 0;
+            transform: translateY(35px);
+            animation: rise .8s forwards;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, .15);
+        }
+
+        .icon {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 22px;
+            background: #f4f8fb;
+            color: #168dc0;
+            font-size: 36px;
+            box-shadow: inset 0 0 0 1px #eee;
+        }
+
+        .card h3 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .pricing {
+            background: linear-gradient(135deg, #d6b500, #217aa1);
+            color: #fff;
+        }
+
+        .price-card {
+            max-width: 430px;
+            margin: auto;
+            text-align: center;
+            border-radius: 34px;
+            padding: 45px 35px;
+            background: rgba(255, 255, 255, .13);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .2);
+        }
+
+        .price {
+            font-size: 42px;
+            font-weight: 900;
+            margin: 20px 0;
+            text-decoration: line-through;
+            text-decoration-color: #e33;
+        }
+
+        .price-card ul {
+            list-style: none;
+            text-align: left;
+            margin: 30px 0;
+        }
+
+        .price-card li {
+            padding: 14px 0;
+            font-weight: 800;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px;
+        }
+
+        .person {
+            padding: 28px;
+            border-radius: 28px;
+            text-align: center;
+            background: #fff;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, .08);
+        }
+
+        .avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            margin: auto auto 18px;
+            overflow: hidden;
+            background: #f2f2f2;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+
+        .person p {
+            color: #666;
+            margin-top: 8px;
+        }
+
+        footer {
+            background: #050505;
+            color: #fff;
+            text-align: center;
+            padding: 45px 20px;
+            line-height: 1.9;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-18px);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: .3;
+                transform: rotate(90deg) scale(.9);
+            }
+
+            50% {
+                opacity: 1;
+                transform: rotate(90deg) scale(1.15);
+            }
+        }
+
+        @keyframes rise {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width:800px) {
+            nav {
+                justify-content: flex-start;
+            }
+
+            .logo img {
+                width: 105px;
+                height: 105px;
+            }
+
+            .links {
+                display: none;
+            }
+
+            .hero,
+            .grid,
+            .tree,
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                text-align: left;
+                padding-top: 150px;
+            }
+
+            .hero-title {
+                font-size: 48px;
+                letter-spacing: 5px;
+                line-height: 1.28;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .kid-logo {
+                max-width: 360px;
+            }
+
+            .shake {
+                right: 15px;
+                font-size: 34px;
+            }
+
+            .title {
+                font-size: 34px;
+            }
+
+            .feature {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="images-removebg-preview.png" alt="Sherlock's Life Logo">
+            </div>
+
+            <div class="links">
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#team">Team</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div>
+                <h1 class="hero-title">
+                    <span class="smart">SMART</span><br>
+                    <span class="game">GAME,</span><br>
+                    <span class="safe">SAFE</span><br>
+                    <span class="kids">KIDS</span>
+                </h1>
+
+                <p>
+                    Sherlock's Life gives parents a simple dashboard to track gaming activity,
+                    location updates, alerts, and device behaviour with better clarity and control.
+                </p>
+
+                <button class="btn">
+                    <h2>Start Free Trial</h2>
+                </button>
+            </div>
+
+            <div class="hero-card">
+                <img src="Sherlock3_no_bg.png" alt="Smart Game Safe Kids" class="kid-logo">
+                <div class="shake">)))</div>
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <div class="wrap">
+                <h2 class="title">Most Loved Features</h2>
+                <p class="sub">
+                    Smart safety tools designed for parents with clear controls and trusted monitoring.
+                </p>
+
+                <div class="tree">
+
+                    <div class="feature">
+                        <span>📍</span>
+                        <div>
+                            <b>Live Location Tracking</b>
+                            <p>Track real-time location updates to improve child safety and quick response.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <span>💬</span>
+                        <div>
+                            <b>SMS & Chat Notifications</b>
+                            <p>Get important message alerts in one clean dashboard without confusion.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <span>🎙️</span>
+                        <div>
+                            <b>Live Mic Access</b>
+                            <p>Use audio access only with proper permission for safety-focused monitoring.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <span>📷</span>
+                        <div>
+                            <b>Live Camera View</b>
+                            <p>View surroundings with consent-based access during emergency situations.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <span>⌨️</span>
+                        <div>
+                            <b>Keyboard Activity</b>
+                            <p>Review risky typing activity to protect kids from unsafe online behaviour.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature">
+                        <span>📞</span>
+                        <div>
+                            <b>Call Records</b>
+                            <p>Check call activity clearly to understand communication patterns.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="wrap">
+                <h2 class="title">Why Parents Choose Us</h2>
+                <p class="sub">
+                    Simple setup, clean dashboard, and safety-focused monitoring for parents.
+                </p>
+
+                <div class="grid">
+
+                    <div class="card">
+                        <div class="icon">♟️</div>
+                        <h3>Magic Look</h3>
+                        <p>Simple game-style monitoring interface that feels easy for parents to use.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="icon">🔗</div>
+                        <h3>Remote Installation</h3>
+                        <p>Share a customised installation link and set up faster.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="icon">🛒</div>
+                        <h3>Instant Delivery</h3>
+                        <p>Get access quickly after signup without confusing steps.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="icon">↩️</div>
+                        <h3>14 Days Refund</h3>
+                        <p>Clear refund window builds trust with new users.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="icon">☁️</div>
+                        <h3>5GB Media Storage</h3>
+                        <p>Store important media securely for review.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="icon">▶️</div>
+                        <h3>Background Running</h3>
+                        <p>Designed to keep essential monitoring active.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="pricing">
+            <div class="wrap">
+                <h2 class="title">Last Edition</h2>
+
+                <div class="price-card">
+                    <div style="font-size:48px">🎁</div>
+                    <div class="price">₹ 74.99</div>
+
+                    <ul>
+                        <li>👤 1 User</li>
+                        <li>📅 1 Year</li>
+                        <li>☁️ 5GB Media Storage</li>
+                        <li>🎮 Live Game Score</li>
+                        <li>▶️ App Autostart</li>
+                        <li>🔕 Background Running</li>
+                    </ul>
+
+                    <button class="btn">
+                        <h2>Try Free</h2>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="team">
+            <div class="wrap">
+                <h2 class="title">Our Team</h2>
+                <p class="sub">Meet the people behind Sherlock's Life.</p>
+
+                <div class="team-grid">
+
+                    <div class="person">
+                        <div class="avatar">
+                            <img src="Sherlock2.jpeg" alt="Sandipta">
+                        </div>
+                        <h3>Sandipta</h3>
+                        <p>Global Investment</p>
+                        <p>Formal Credit Suisse</p>
+                    </div>
+
+                    <div class="person">
+                        <div class="avatar">
+                            <img src="Sherlock.jpeg" alt="Sadanand">
+                        </div>
+                        <h3>Sandanand Kumar</h3>
+                        <p>People Officer</p>
+                        <p>Team-U-SIB</p>
+                    </div>
+
+                    <div class="person">
+                        <div class="avatar">
+                            <img src="Sherlock1.jpeg" alt="Krishna">
+                        </div>
+                        <h3>Mr Krishna S</h3>
+                        <p>Chief Technical Officer</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="contact">
+        <p>© 2026 SherlocksLife. All Rights Reserved</p>
+        <p>
+            Business Name - Interviewxam<br>
+            Block D, Noida Sector 3, Noida, Uttar Pradesh 201301
+        </p>
+        <p>supported@sherlockslife.com | 7667949911</p>
+
+        <div class="footer-links">
+            <a href="#">Support</a>
+            <a href="#">Refund Policy</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+        </div>
+    </footer>
+
+</body>
+
+</html>
